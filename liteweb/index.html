@@ -46,11 +46,15 @@
 	<link rel="preload" as="image" href="assets/img/localphotos/LocalPhoto1.webp" fetchpriority="high" />
 	<link rel="icon" type="image/png" href="assets/img/logo.png" />
 
-	<link rel="stylesheet" href="./assets/css/styles.css" />
-	<link rel="stylesheet" href="./assets/css/responsive.css" />
+	<link rel="stylesheet" href="./assets/css/styles.css?v=1.0.0" />
+	<link rel="stylesheet" href="./assets/css/responsive.css?v=1.0.0" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 	<link rel="apple-touch-icon" href="assets/img/logo.png" />
+	<meta name="app-version" content="v1.0.0" />
 	<script src="https://kit.fontawesome.com/274f77f0e3.js" crossorigin="anonymous"></script>
-	<script src="./assets/js/version_control.js?v=03"></script>
+	<script src="./assets/js/version_control.js?v=1.0.0"></script>
 	<!-- Meta tags para personalizar la barra de estado en móviles y navegadores -->
 	<meta name="theme-color" content="#fb383a" />
 	<!-- Chrome, Android -->
@@ -96,7 +100,8 @@
 						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de PC Gamer"}},
 						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de PC de Oficina"}},
 						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Microelectrónica y Reballing de GPU"}},
-						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de Tablets"}}
+						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de Tablets"}},
+						{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Instalación y Mantenimiento de Cámaras de Seguridad CCTV e IP"}}
 					]
 				},
 				"sameAs": [
@@ -162,7 +167,7 @@
 			<ul id="nav-menu">
 				<li><a href="#hero">Inicio</a></li>
 				<li><a href="#servicios">Servicios</a></li>
-				<li><a href="#faqs">FAQs</a></li>
+				<li><a href="#horarios">Horarios</a></li>
 				<li><a href="#contacto">Contacto</a></li>
 			</ul>
 		</nav>
@@ -193,37 +198,30 @@
 				<div class="logo-reveal">
 					<img src="./assets/img/hero-logo.png" alt="Supertec Logo Grande" class="hero-logo-img" />
 				</div>
-				<h1 class="logoSubtext">Servicio Técnico en Mendoza · Reparación de Consolas, Laptops, iPhone, Mac y PC</h1>
+				<h1 class="logoSubtext">Laboratorio técnico en reparación de consolas, laptop, PC, MacBook y celulares.</h1>
 			</div>
 		</div>
 	</section>
 
-
-	<!-- Ofertas Section -->
-	<section id="ofertas" style="position: relative; overflow: hidden;">
-		<!-- Overlay Próximamente -->
-		<div style="position: absolute; inset: 0; background: rgba(20, 20, 20, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10; display: flex; align-items: center; justify-content: center; text-align: center;">
-			<h2 style="font-size: clamp(2.5rem, 6vw, 5rem); color: #fff; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; text-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px var(--color-rojo, #fb383a); margin: 0; padding: 0 1rem;">
-				Próximamente
-			</h2>
-		</div>
-		
-		<div class="container" style="pointer-events: none; user-select: none;">
-			<div class="ofertas-layout">
-				<!-- Parte 1: Grid de 4 productos -->
-				<div class="ofertas-grid-container" id="ofertas-container">
-					<!-- Ofertas se insertan dinámicamente -->
-				</div>
-
-				<!-- Parte 2: Descripción y botón -->
-				<div class="ofertas-info">
-					<h2>Nuestra Tienda</h2>
-					<p>
-						Explora nuestra tienda y descubre miles de productos de tecnología
-						y gaming a tu disposición.
-					</p>
-				</div>
+	<!-- Carrusel de Banners de Servicios -->
+	<section id="banners-servicios" class="banners-carousel-section" aria-roledescription="carousel" aria-label="Banners de servicios destacados">
+		<div class="banners-carousel-wrapper">
+			<div class="banners-controls">
+				<button type="button" class="banner-nav-btn" data-direction="previous" aria-label="Banner anterior">
+					<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+				</button>
+				<button type="button" class="banner-nav-btn" data-direction="next" aria-label="Siguiente banner">
+					<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+				</button>
 			</div>
+
+			<div class="banners-track" id="banners-servicios-track" tabindex="0" role="group" aria-label="Diapositivas de servicios">
+				<!-- Banners se insertan dinámicamente desde admindashboard / SpiderWebAPI -->
+			</div>
+
+			<p class="visually-hidden" id="banners-carousel-status" role="status" aria-live="polite"></p>
+
+			<nav class="carousel-markers" id="banners-carousel-markers" aria-label="Elegir banner de servicio"></nav>
 		</div>
 	</section>
 
@@ -248,6 +246,34 @@
 
 		<div class="servicios-ventas-carousel" id="servicios-ventas-container">
 			<!-- Servicios Ventas se insertan dinámicamente -->
+		</div>
+	</section>
+
+	<!-- Ofertas Section -->
+	<section id="ofertas" style="position: relative; overflow: hidden;">
+		<!-- Overlay Próximamente -->
+		<div style="position: absolute; inset: 0; background: rgba(20, 20, 20, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10; display: flex; align-items: center; justify-content: center; text-align: center;">
+			<h2 style="font-size: clamp(1.75rem, 4vw, 3.25rem); color: #fff; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px var(--color-rojo, #fb383a); margin: 0; padding: 0 1rem;">
+				Próximamente nuestra tienda
+			</h2>
+		</div>
+		
+		<div class="container" style="pointer-events: none; user-select: none;">
+			<div class="ofertas-layout">
+				<!-- Parte 1: Grid de 4 productos -->
+				<div class="ofertas-grid-container" id="ofertas-container">
+					<!-- Ofertas se insertan dinámicamente -->
+				</div>
+
+				<!-- Parte 2: Descripción y botón -->
+				<div class="ofertas-info">
+					<h2>Nuestra Tienda</h2>
+					<p>
+						Explora nuestra tienda y descubre miles de productos de tecnología
+						y gaming a tu disposición.
+					</p>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -438,6 +464,60 @@
 					style="background-image: url('assets/img/sectionsimg/pc.webp')"></div>
 			</div>
 
+			<!-- Row 5: Cámaras de Seguridad -->
+			<div class="content-row" id="camaras-seguridad">
+				<div class="content-col-img order-mobile-1"
+					style="background-image: url('assets/img/sectionsimg/camaras.webp')"
+					role="img"
+					aria-label="Instalación y configuración de cámaras de seguridad CCTV e IP"></div>
+				<div class="content-col order-mobile-2">
+					<div class="icon-box">
+						<div class="iconandtextcontainer">
+							<i class="fa-solid fa-video"></i>
+							<h3>Cámaras de Seguridad (Instalación, Venta y Mantenimiento)</h3>
+						</div>
+
+						<p>
+							Brindamos soluciones integrales en <strong>videovigilancia y cámaras de seguridad (CCTV e IP)</strong>
+							para hogares, comercios, oficinas y consorcios en Mendoza. Diseñamos sistemas a medida para proteger lo que más te importa las 24 horas.
+						</p>
+						<ul>
+							<li>Instalación y configuración de cámaras analógicas HD, domos PTZ y cámaras IP Wi-Fi / PoE</li>
+							<li>Configuración de equipos DVR / NVR, discos rígidos de grabación continua y respaldo</li>
+							<li>Visualización en tiempo real y alertas de movimiento desde tu celular o PC en cualquier lugar</li>
+							<li>Mantenimiento preventivo, diagnóstico de fallas de señal, fuentes y recableado estructurado</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Comentarios de Google Maps Section -->
+	<section id="comentarios-maps" aria-label="Opiniones de clientes en Google Maps">
+		<div class="container reviews-section-container">
+			<div class="reviews-header">
+				<div class="reviews-badge">
+					<i class="fa-brands fa-google"></i>
+					<span>Opiniones Verificadas en Google Maps</span>
+				</div>
+				<h2>Lo que dicen nuestros clientes</h2>
+				<p>Calificación destacada basada en reseñas reales de clientes que confiaron sus equipos a Supertec.</p>
+				<div class="reviews-summary-bar" id="reviews-summary-bar">
+					<span class="reviews-score">5.0</span>
+					<span class="reviews-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+					<a href="https://maps.app.goo.gl/4w85V9tjvPkYLWJLA" target="_blank" rel="noopener" class="reviews-map-link">
+						Ver todas en Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+					</a>
+				</div>
+			</div>
+
+			<div class="reviews-carousel-wrapper" aria-roledescription="carousel" aria-label="Reseñas positivas de Google Maps">
+				<div class="reviews-track" id="reviews-container" tabindex="0" role="group" aria-label="Lista de reseñas">
+					<!-- Reseñas se insertan dinámicamente desde sw_Franco Calegari_ScraperComentarios.google_reviews -->
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -511,6 +591,57 @@
 				<div class="content-col order-mobile-1">
 					<img src="assets/img/localphotos/LocalPhoto4.webp" class="img-fluid" alt="Envíos a todo el país" />
 				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Horarios Section -->
+	<section id="horarios">
+		<div class="horarios-container">
+			<h2>Nuestros Horarios</h2>
+			<div id="status-container">
+				<!-- Se llena dinámicamente con JS -->
+			</div>
+			<div class="schedule-grid">
+				<!-- Se llena dinámicamente con JS -->
+			</div>
+		</div>
+	</section>
+
+	<!-- Ubicacion Section -->
+	<section id="ubicacion">
+		<div class="ubicacion-container">
+			<div class="ubicacion-text">
+				<h2>¿Cómo encontrarnos?</h2>
+				<p>
+					Visita nuestro local y conoce el laboratorio donde ocurre la magia.
+					Estamos listos para recibirte.
+				</p>
+				<a href="https://maps.app.goo.gl/4w85V9tjvPkYLWJLA" target="_blank" class="btn btn-map">
+					<i class="fa-solid fa-location-dot"></i> Ver en Google Maps
+				</a>
+			</div>
+			<div class="ubicacion-gallery">
+				<video
+					class="ubicacion-video"
+					width="720"
+					height="1280"
+					poster="./assets/img/localphotos/LocalLlegada-poster.webp"
+					preload="metadata"
+					loading="lazy"
+					autoplay
+					loop
+					muted
+					playsinline
+					title="Video de llegada al local de Supertec en Godoy Cruz, Mendoza"
+					aria-label="Video explicativo mostrando cómo llegar al local y laboratorio de Supertec"
+				>
+					<source src="./assets/img/localphotos/LocalLlegada.webm" type="video/webm" />
+					<source src="./assets/img/localphotos/LocalLlegada.mp4" type="video/mp4" />
+					<p>Tu navegador no admite reproducción de video HTML5. Conoce nuestra ubicación en <a href="https://maps.app.goo.gl/4w85V9tjvPkYLWJLA" target="_blank">Google Maps</a>.</p>
+				</video>
+				<img src="./assets/img/localphotos/LocalPhoto1.webp" alt="Local Supertec 2" loading="lazy" />
+				<img src="./assets/img/localphotos/LocalPhoto3.webp" alt="Local Supertec 3" loading="lazy" />
 			</div>
 		</div>
 	</section>
@@ -597,58 +728,6 @@
 					encantados de asesorarte y resolver tus dudas.
 				</p>
 			</details>
-		</div>
-	</section>
-
-	<!-- Footer Section -->
-	<!-- Horarios Section -->
-	<section id="horarios">
-		<div class="horarios-container">
-			<h2>Nuestros Horarios</h2>
-			<div id="status-container">
-				<!-- Se llena dinámicamente con JS -->
-			</div>
-			<div class="schedule-grid">
-				<!-- Se llena dinámicamente con JS -->
-			</div>
-		</div>
-	</section>
-
-	<!-- Ubicacion Section -->
-	<section id="ubicacion">
-		<div class="ubicacion-container">
-			<div class="ubicacion-text">
-				<h2>¿Cómo encontrarnos?</h2>
-				<p>
-					Visita nuestro local y conoce el laboratorio donde ocurre la magia.
-					Estamos listos para recibirte.
-				</p>
-				<a href="https://maps.app.goo.gl/4w85V9tjvPkYLWJLA" target="_blank" class="btn btn-map">
-					<i class="fa-solid fa-location-dot"></i> Ver en Google Maps
-				</a>
-			</div>
-			<div class="ubicacion-gallery">
-				<video
-					class="ubicacion-video"
-					width="720"
-					height="1280"
-					poster="./assets/img/localphotos/LocalLlegada-poster.webp"
-					preload="metadata"
-					loading="lazy"
-					autoplay
-					loop
-					muted
-					playsinline
-					title="Video de llegada al local de Supertec en Godoy Cruz, Mendoza"
-					aria-label="Video explicativo mostrando cómo llegar al local y laboratorio de Supertec"
-				>
-					<source src="./assets/img/localphotos/LocalLlegada.webm" type="video/webm" />
-					<source src="./assets/img/localphotos/LocalLlegada.mp4" type="video/mp4" />
-					<p>Tu navegador no admite reproducción de video HTML5. Conoce nuestra ubicación en <a href="https://maps.app.goo.gl/4w85V9tjvPkYLWJLA" target="_blank">Google Maps</a>.</p>
-				</video>
-				<img src="./assets/img/localphotos/LocalPhoto1.webp" alt="Local Supertec 2" loading="lazy" />
-				<img src="./assets/img/localphotos/LocalPhoto3.webp" alt="Local Supertec 3" loading="lazy" />
-			</div>
 		</div>
 	</section>
 
@@ -759,10 +838,10 @@
 		]
 	}
 	</script>
-	<script src="./assets/js/background.js" defer></script>
-	<script type="module" src="./assets/js/demoproductos.js" defer></script>
-	<script type="module" src="./assets/js/hours.js" defer></script>
-	<script src="./assets/js/easteregg.js" defer></script>
+	<script src="./assets/js/background.js?v=1.0.0" defer></script>
+	<script type="module" src="./assets/js/demoproductos.js?v=1.0.0" defer></script>
+	<script type="module" src="./assets/js/hours.js?v=1.0.0" defer></script>
+	<script src="./assets/js/easteregg.js?v=1.0.0" defer></script>
 	<!-- Google Tag Manager (noscript) -->
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KS4XNQWW" height="0" width="0"
 			style="display:none;visibility:hidden"></iframe></noscript>

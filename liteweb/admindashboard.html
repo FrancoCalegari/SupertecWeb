@@ -702,6 +702,7 @@
 			<button class="tab-btn active" id="btn-tab-productos">Productos</button>
 			<button class="tab-btn" id="btn-tab-ventas">Ventas Local</button>
 			<button class="tab-btn" id="btn-tab-servicios">Servicios</button>
+			<button class="tab-btn" id="btn-tab-banners">🖼️ Banners Servicios</button>
 			<button class="tab-btn" id="btn-tab-horarios">Horarios</button>
 			<button class="tab-btn" id="btn-tab-config">Configuración</button>
 			<button class="tab-btn" id="btn-tab-sorteo">🎰 Sorteo</button>
@@ -770,6 +771,27 @@
 					</tr>
 				</thead>
 				<tbody id="serviciosTable"></tbody>
+			</table>
+		</div>
+
+		<!-- Tab Banners Servicios -->
+		<div id="tab-banners" class="tab-content">
+			<button class="add-btn" id="btnAddBanners">Agregar Banner de Servicio</button>
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Imagen</th>
+						<th>Título</th>
+						<th>Descripción</th>
+						<th>Botón CTA</th>
+						<th>Enlace / WhatsApp</th>
+						<th>Orden</th>
+						<th>Estado</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody id="bannersTable"></tbody>
 			</table>
 		</div>
 
@@ -918,6 +940,15 @@
 				<input type="number" id="stock" placeholder="Stock" required />
 				<input type="text" id="marca" placeholder="Marca" required />
 				<input type="text" id="modelo" placeholder="Modelo" required />
+				<!-- Campos exclusivos para Banners de Servicios -->
+				<div id="bannerFieldsWrap" style="display: none; flex-direction: column; gap: 0.7rem;">
+					<input type="text" id="ctaText" placeholder="Texto del botón (Ej: Consultar Servicio)" />
+					<input type="text" id="ctaLink" placeholder="URL o Link de WhatsApp (Opcional)" />
+					<input type="number" id="bannerOrden" placeholder="Orden de aparición (Ej: 1)" value="1" />
+					<label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+						<input type="checkbox" id="bannerActive" checked /> Banner activo (visible en la web)
+					</label>
+				</div>
 				<button type="submit" class="save-btn">Guardar</button>
 				<button type="button" class="cancel-btn" id="modalCancelBtn">
 					Cancelar
@@ -926,8 +957,8 @@
 		</div>
 	</div>
 
-	<script type="module" src="./assets/js/admin.js"></script>
-	<script type="module" src="./assets/js/sorteo-admin.js"></script>
+	<script type="module" src="./assets/js/admin.js?v=1.0.0"></script>
+	<script type="module" src="./assets/js/sorteo-admin.js?v=1.0.0"></script>
 </body>
 
 </html>

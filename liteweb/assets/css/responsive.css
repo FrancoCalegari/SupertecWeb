@@ -22,8 +22,10 @@
 		display: block;
 	}
 
-	#hero h1 {
-		font-size: 2rem;
+	#hero h1.logoSubtext {
+		font-size: 1.15rem;
+		margin: 1rem auto 0;
+		padding: 0 1rem;
 	}
 
 	#hero .tagtext {
@@ -85,8 +87,10 @@
 		gap: 1rem;
 	}
 
-	#hero h1 {
-		font-size: 2.2rem;
+	#hero h1.logoSubtext {
+		font-size: 1.3rem;
+		margin: 1.1rem auto 0;
+		padding: 0 1.25rem;
 	}
 
 	#hero .tagtext {
@@ -499,5 +503,41 @@
 	}
 	.order-mobile-2 {
 		order: 2;
+	}
+
+	.banner-slide {
+		min-height: 320px;
+	}
+
+	.banner-slide-content {
+		padding: 2rem 3.2rem 2.8rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.banners-carousel-section {
+		padding: 1.5rem 0.75rem 0.5rem;
+	}
+
+	.banner-slide {
+		min-height: 290px;
+	}
+
+	.banner-slide-content {
+		padding: 1.5rem 2.5rem 2.6rem;
+		text-align: center;
+	}
+
+	.banner-nav-btn {
+		width: 34px;
+		height: 34px;
+		font-size: 0.9rem;
+	}
+
+	.reviews-map-link {
+		border-left: none;
+		padding-left: 0;
+		width: 100%;
+		margin-top: 0.25rem;
 	}
 }

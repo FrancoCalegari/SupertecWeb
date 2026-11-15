@@ -1,5 +1,19 @@
 import { apiFetch } from "./api.js";
 
+function format24h(t) {
+	if (!t) return "00:00";
+	const raw = String(t).trim();
+	const match = raw.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(a\.?m\.?|p\.?m\.?)?$/i);
+	if (!match) return raw;
+	let hh = parseInt(match[1], 10);
+	const mm = match[2];
+	const period = match[3] ? match[3].replace(/\./g, "").toLowerCase() : "";
+	if (period === "pm" && hh < 12) hh += 12;
+	if (period === "am" && hh === 12) hh = 0;
+	hh = Math.max(0, Math.min(23, hh));
+	return `${String(hh).padStart(2, "0")}:${mm}`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
 	const statusContainer = document.getElementById("status-container");
 	const scheduleGrid = document.querySelector(".schedule-grid");
@@ -17,17 +31,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 			item.className = `schedule-item ${h.closed ? "closed" : ""}`;
 
 			let timeText = "Cerrado";
-			if (!h.closed) {
-				// Convertir 24h a 12h AM/PM para mostrar bonito
-				const formatTime = (t) => {
-					const [hh, mm] = t.split(":");
-					let hNum = parseInt(hh);
-					const ampm = hNum >= 12 ? "p.m." : "a.m.";
-					if (hNum > 12) hNum -= 12;
-					if (hNum === 0) hNum = 12;
-					return `${hNum}:${mm} ${ampm}`;
-				};
-				timeText = `${formatTime(h.open)} – ${formatTime(h.close)}`;
+			if (!h.closed && h.open && h.close) {
+				timeText = `${format24h(h.open)} – ${format24h(h.close)} hs`;
 			}
 
 			item.innerHTML = `
@@ -40,11 +45,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 		// 2. Calcular Estado Actual
 		const now = new Date();
 		// getDay(): 0=Domingo, 1=Lunes... 6=Sábado
-		// Nuestro array horarios suele empezar en Lunes (index 0) or Domingo?
-		// El array default es: Lunes, Martes, ..., Domingo.
-		// Mapeo de getDay() a índice del array:
-		// 0 (Dom) -> 6
-		// 1 (Lun) -> 0
+		// Mapeo de getDay() a índice del array (Lunes = 0 ... Domingo = 6)
 		let dayIndex = now.getDay() - 1;
 		if (dayIndex < 0) dayIndex = 6; // Domingo
 
@@ -52,9 +53,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 		const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
 		let isOpen = false;
-		if (!todaySchedule.closed) {
-			const [openH, openM] = todaySchedule.open.split(":").map(Number);
-			const [closeH, closeM] = todaySchedule.close.split(":").map(Number);
+		if (todaySchedule && !todaySchedule.closed && todaySchedule.open && todaySchedule.close) {
+			const [openH, openM] = format24h(todaySchedule.open).split(":").map(Number);
+			const [closeH, closeM] = format24h(todaySchedule.close).split(":").map(Number);
 			const startMinutes = openH * 60 + openM;
 			const endMinutes = closeH * 60 + closeM;
 
