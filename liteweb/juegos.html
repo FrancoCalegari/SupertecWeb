@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Catálogo de Videojuegos | Supertec</title>
+	<meta name="robots" content="noindex, nofollow" />
+	<meta name="googlebot" content="noindex, nofollow" />
+	<meta name="app-version" content="v1.1.5" />
+	<meta name="theme-color" content="#fb383a" />
+
+	<link rel="icon" type="image/png" href="./assets/img/logo.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+	<script src="https://kit.fontawesome.com/274f77f0e3.js" crossorigin="anonymous"></script>
+	<script src="./assets/js/version_control.js?v=1.1.5"></script>
+
+	<link rel="stylesheet" href="./assets/css/juegos.css?v=1.1.5" />
+</head>
+
+<body>
+	<header class="catalog-header">
+		<div class="catalog-header-inner">
+			<a href="./index.html" class="brand-link" aria-label="Volver a Supertec">
+				<img src="./assets/img/logo.png" alt="Supertec" class="brand-logo" />
+				<span>SUPERTEC</span>
+			</a>
+			<span class="header-tag">
+				<i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+				Catálogo de Juegos
+			</span>
+		</div>
+	</header>
+
+	<main class="catalog-main">
+		<section class="search-hero" aria-labelledby="catalog-title">
+			<h1 id="catalog-title">Buscador de Videojuegos</h1>
+			<p class="search-subtitle">
+				Juegos para Magia de Switch · Buscá tus títulos, seleccionalos y armá tu pedido por WhatsApp.
+			</p>
+
+			<!-- Selector de consolas -->
+			<div id="console-tabs" class="console-tabs" role="tablist" aria-label="Consolas disponibles"></div>
+
+			<!-- Buscador protagonista -->
+			<form class="search-box" role="search" onsubmit="return false;">
+				<label for="game-search" class="visually-hidden">Buscar videojuego</label>
+				<i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+				<input
+					type="search"
+					id="game-search"
+					class="search-input"
+					placeholder="Buscar juego... (ej: Mario, Zelda, Pokémon, FC 26)"
+					autocomplete="off"
+					autocorrect="off"
+					spellcheck="false"
+					autofocus
+				/>
+				<button type="button" id="clear-search" class="clear-search-btn" aria-label="Limpiar búsqueda" hidden>
+					<i class="fa-solid fa-xmark" aria-hidden="true"></i>
+				</button>
+			</form>
+
+			<div class="catalog-meta-row">
+				<p id="results-count" class="results-count" role="status" aria-live="polite">
+					Cargando catálogo...
+				</p>
+				<button type="button" id="toggle-selected-only" class="filter-chip" aria-pressed="false" hidden>
+					<i class="fa-solid fa-check-double" aria-hidden="true"></i>
+					Ver seleccionados (<span id="chip-selected-count">0</span>)
+				</button>
+			</div>
+		</section>
+
+		<!-- Listado seleccionable -->
+		<section class="games-section" aria-label="Lista de videojuegos">
+			<div id="games-grid" class="games-grid"></div>
+
+			<div id="empty-state" class="empty-state" hidden>
+				<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+				<h2>No encontramos ese juego en el catálogo</h2>
+				<p id="empty-query-text">Podés consultarnos igual por WhatsApp para ver si lo conseguimos.</p>
+				<a id="empty-wa-link" href="https://wa.me/5492615031101" target="_blank" rel="noopener" class="btn-wa">
+					<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+					Consultar por WhatsApp
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<!-- Barra fija inferior cuando hay juegos seleccionados -->
+	<div id="order-bar" class="order-bar" hidden>
+		<div class="order-bar-inner">
+			<div class="order-summary">
+				<span class="order-count-badge" id="bar-count">0</span>
+				<div class="order-summary-text">
+					<strong id="bar-title">0 juegos seleccionados</strong>
+					<span id="bar-subtitle">Listo para enviar a Supertec</span>
+				</div>
+			</div>
+
+			<div class="order-bar-actions">
+				<button type="button" id="open-review-btn" class="btn-secondary">
+					<i class="fa-solid fa-list-check" aria-hidden="true"></i>
+					Revisar
+				</button>
+				<button type="button" id="send-wa-direct" class="btn-wa">
+					<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+					Pedir por WhatsApp
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal nativo para revisar pedido y agregar nota opcional -->
+	<dialog id="order-dialog" closedby="any" aria-labelledby="order-dialog-title">
+		<div class="dialog-header">
+			<h1 id="order-dialog-title">Tu pedido de juegos</h1>
+			<button type="button" id="close-dialog-btn" class="dialog-close" aria-label="Cerrar">
+				<i class="fa-solid fa-xmark" aria-hidden="true"></i>
+			</button>
+		</div>
+
+		<div class="dialog-body">
+			<ul id="selected-list" class="selected-list"></ul>
+
+			<div class="order-note-group">
+				<label for="order-note">Nota o detalle opcional (modelo de consola, aclaración)</label>
+				<input
+					type="text"
+					id="order-note"
+					class="note-input"
+					maxlength="160"
+					placeholder="Ej: Nintendo Switch OLED, para instalar..."
+				/>
+			</div>
+		</div>
+
+		<div class="dialog-footer">
+			<button type="button" id="clear-selection-btn" class="btn-ghost-danger">
+				<i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+				Vaciar lista
+			</button>
+			<button type="button" id="confirm-wa-btn" class="btn-wa">
+				<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+				Enviar pedido por WhatsApp
+			</button>
+		</div>
+	</dialog>
+
+	<script type="module" src="./assets/js/juegos.js?v=1.1.5"></script>
+</body>
+
+</html>

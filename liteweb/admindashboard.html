@@ -12,10 +12,20 @@
 			box-sizing: border-box;
 		}
 
+		html,
 		body {
 			font-family: Arial, sans-serif;
 			margin: 0;
 			background: #f4f6f8;
+			overflow-x: hidden;
+		}
+
+		input,
+		select,
+		textarea,
+		button {
+			font-family: inherit;
+			max-width: 100%;
 		}
 
 		header {
@@ -25,6 +35,8 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
+			flex-wrap: wrap;
+			gap: 0.75rem;
 		}
 
 		h1 {
@@ -327,12 +339,14 @@
 			border-radius: 4px;
 			border: 1px solid #ddd;
 			flex-wrap: wrap;
-			flex: 2 1 300px;
+			flex: 2 1 260px;
+			min-width: 0;
 		}
 
 		.import-box input[type="file"] {
-			flex: 1;
-			min-width: 200px;
+			flex: 1 1 160px;
+			min-width: 0;
+			max-width: 100%;
 		}
 
 		/* ─── Sorteo Admin Styles ─────────────────── */
@@ -371,9 +385,14 @@
 			gap: 1rem;
 		}
 
+		.sorteo-grid > * {
+			min-width: 0;
+		}
+
 		@media (max-width: 640px) {
 			.sorteo-grid {
 				grid-template-columns: 1fr;
+				padding: 0.9rem;
 			}
 		}
 
@@ -619,7 +638,7 @@
 			min-width: 180px;
 		}
 
-		/* Responsive ... same as original ... */
+		/* Responsive móviles y tablets */
 		@media (max-width: 977px) {
 
 			table,
@@ -640,14 +659,23 @@
 				margin-bottom: 1rem;
 				border-radius: 8px;
 				box-shadow: 0 2px 6px #0001;
-				padding: 1rem;
+				padding: 0.85rem 1rem;
 			}
 
 			td {
 				border: none;
+				border-bottom: 1px solid #f2f2f2;
 				display: flex;
 				justify-content: space-between;
+				align-items: center;
+				gap: 0.75rem;
 				padding: 0.5rem 0;
+				text-align: right;
+				word-break: break-word;
+			}
+
+			td:last-child {
+				border-bottom: none;
 			}
 
 			td::before {
@@ -655,27 +683,131 @@
 				font-weight: bold;
 				margin-right: 0.5rem;
 				color: #555;
+				flex-shrink: 0;
+				text-align: left;
 			}
 
 			.actions {
 				justify-content: flex-end;
+				flex-wrap: wrap;
 				gap: 0.5rem;
 			}
 
 			.actions button {
 				flex: 1;
+				min-width: 90px;
 				padding: 0.5rem;
 				font-size: 0.85rem;
 			}
 
+			.modal {
+				padding: 0.6rem;
+				align-items: flex-start;
+				overflow-y: auto;
+			}
+
 			.modal-content {
 				padding: 1rem;
-				max-width: 95%;
+				max-width: 100%;
+				max-height: 92dvh;
+				margin: auto 0;
 			}
 
 			.modal-actions {
 				flex-direction: column;
 				gap: 0.5rem;
+			}
+		}
+
+		@media (max-width: 640px) {
+			header {
+				padding: 0.85rem 1rem;
+			}
+
+			header h1 {
+				font-size: 1.12rem;
+			}
+
+			.logout-btn {
+				padding: 0.4rem 0.7rem;
+				font-size: 0.85rem;
+			}
+
+			.container {
+				margin: 1rem auto;
+				padding: 0 0.7rem;
+			}
+
+			.tab-btn {
+				font-size: 0.86rem;
+				padding: 0.5rem 0.6rem;
+				flex: 1 1 calc(50% - 0.5rem);
+			}
+
+			.add-btn {
+				width: 100%;
+				padding: 0.65rem 1rem;
+				font-size: 0.95rem;
+			}
+
+			input[type="text"],
+			input[type="number"],
+			input[type="search"],
+			input[type="password"],
+			input[type="datetime-local"],
+			select,
+			textarea,
+			.s-input {
+				font-size: 16px;
+			}
+
+			.sorteo-card-header {
+				padding: 0.85rem 1rem;
+			}
+
+			.s-actions-row {
+				padding: 0.9rem;
+			}
+
+			.s-action-box {
+				min-width: 0;
+				width: 100%;
+				padding: 0.9rem;
+			}
+
+			.s-prize-form .s-input {
+				min-width: 0;
+				width: 100%;
+			}
+
+			#tab-horarios > div,
+			#tab-config > div {
+				padding: 1rem !important;
+			}
+
+			#horariosList > div {
+				padding: 0.65rem !important;
+			}
+
+			#j-config-form,
+			#j-form {
+				padding: 0.9rem !important;
+			}
+
+			#j-cfg-save,
+			#j-save-btn,
+			#j-bulk-import,
+			#horariosForm .save-btn {
+				width: 100%;
+				justify-content: center;
+			}
+
+			.config-actions {
+				gap: 0.65rem;
+			}
+
+			.btn-clear {
+				margin-left: 0;
 			}
 		}
 	</style>
@@ -706,6 +838,7 @@
 			<button class="tab-btn" id="btn-tab-horarios">Horarios</button>
 			<button class="tab-btn" id="btn-tab-config">Configuración</button>
 			<button class="tab-btn" id="btn-tab-sorteo">🎰 Sorteo</button>
+			<button class="tab-btn" id="btn-tab-juegos">🎮 Videojuegos</button>
 		</div>
 
 		<!-- Tab Productos -->
@@ -920,6 +1053,13 @@
 			</div>
 		</div>
 
+		<!-- Tab Videojuegos -->
+		<div id="tab-juegos" class="tab-content">
+			<div id="tab-juegos-inner" style="padding-top: 0.5rem;">
+				<p style="text-align:center; color:#888; padding:2rem;">Cargando catálogo…</p>
+			</div>
+		</div>
+
 	</div>
 
 	<!-- Modal -->
@@ -957,8 +1097,8 @@
 		</div>
 	</div>
 
-	<script type="module" src="./assets/js/admin.js?v=1.0.0"></script>
-	<script type="module" src="./assets/js/sorteo-admin.js?v=1.0.0"></script>
+	<script type="module" src="./assets/js/admin.js?v=1.1.5"></script>
+	<script type="module" src="./assets/js/sorteo-admin.js?v=1.1.5"></script>
 </body>
 
 </html>

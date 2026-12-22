@@ -1,7 +1,7 @@
 (function () {
 	"use strict";
 
-	const CURRENT_VERSION = "v1.0.0";
+	const CURRENT_VERSION = "v1.1.5";
 	const STORAGE_KEY = "siteVersion";
 	const RELOAD_GUARD_KEY = "siteVersionReloaded";
 	const LOG = "[Supertec Lite]";
@@ -9,20 +9,25 @@
 	const CORE_ASSETS = [
 		"./",
 		"./index.html",
+		"./juegos.html",
 		"./assets/css/styles.css",
 		"./assets/css/responsive.css",
-		"./assets/css/styles.css?v=1.0.0",
-		"./assets/css/responsive.css?v=1.0.0",
+		"./assets/css/juegos.css",
+		"./assets/css/styles.css?v=1.1.5",
+		"./assets/css/responsive.css?v=1.1.5",
+		"./assets/css/juegos.css?v=1.1.5",
 		"./assets/js/version_control.js",
-		"./assets/js/version_control.js?v=1.0.0",
+		"./assets/js/version_control.js?v=1.1.5",
 		"./assets/js/background.js",
-		"./assets/js/background.js?v=1.0.0",
+		"./assets/js/background.js?v=1.1.5",
 		"./assets/js/demoproductos.js",
-		"./assets/js/demoproductos.js?v=1.0.0",
+		"./assets/js/demoproductos.js?v=1.1.5",
 		"./assets/js/hours.js",
-		"./assets/js/hours.js?v=1.0.0",
+		"./assets/js/hours.js?v=1.1.5",
 		"./assets/js/easteregg.js",
-		"./assets/js/easteregg.js?v=1.0.0",
+		"./assets/js/easteregg.js?v=1.1.5",
+		"./assets/js/juegos-shared.js?v=1.1.5",
+		"./assets/js/juegos.js?v=1.1.5",
 	];
 
 	function log(msg) {

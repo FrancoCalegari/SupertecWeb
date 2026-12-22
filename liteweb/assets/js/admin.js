@@ -1,5 +1,6 @@
 import { apiFetch, API_BASE_URL, API_URL } from "./api.js";
 import { initSorteoTab } from "./sorteo-admin.js";
+import { initJuegosTab } from "./juegos-admin.js?v=1.1.5";
 
 let productos = [];
 let ventas = [];
@@ -104,6 +105,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 		openTab("tab-config", "config");
 	document.getElementById("btn-tab-sorteo").onclick = () =>
 		openTab("tab-sorteo", "sorteo");
+	document.getElementById("btn-tab-juegos").onclick = () =>
+		openTab("tab-juegos", "juegos");
 
 	document.getElementById("btnAddProductos").onclick = () =>
 		showForm("productos");
@@ -158,11 +161,12 @@ function openTab(tabId, type) {
 		horarios: "btn-tab-horarios",
 		config: "btn-tab-config",
 		sorteo: "btn-tab-sorteo",
+		juegos: "btn-tab-juegos",
 	};
 	if (btnIds[type])
 		document.getElementById(btnIds[type]).classList.add("active");
 
-	if (type !== "config" && type !== "sorteo") currentType = type;
+	if (type !== "config" && type !== "sorteo" && type !== "juegos") currentType = type;
 
 	if (type === "horarios") loadHorarios();
 	if (type === "ventas") loadVentas();
@@ -170,6 +174,7 @@ function openTab(tabId, type) {
 	if (type === "banners") loadBanners();
 	if (type === "productos") loadProductos();
 	if (type === "sorteo") initSorteoTab();
+	if (type === "juegos") initJuegosTab();
 }
 
 // --- Loading Data ---
